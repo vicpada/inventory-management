@@ -1,0 +1,116 @@
+/* Design tokens ("Component datasheet"): single source of truth for spacing, type,
+   color, shape, motion, layout and stacking. Shell and shared styles use these
+   instead of raw values. */
+:root {
+  /* Spacing: 4px base scale */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography: IBM Plex Sans for UI, Plex Sans Condensed only for large KPI figures */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-condensed: 'IBM Plex Sans Condensed', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Slate neutrals */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+
+  --color-bg: var(--gray-50);
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--gray-50);
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-text: var(--gray-900);
+  --color-text-secondary: var(--gray-700);
+  --color-text-muted: var(--gray-500);
+  --color-text-subtle: var(--gray-400);
+
+  /* Board (sidebar) and copper (accent) */
+  --board: #12312A;
+  --board-raised: #1B4238;
+  --board-text: #cbd5e1;
+  --board-text-muted: #94a3b8;
+  --copper: #B8692E;
+  --copper-hover: #A25A25;
+  --copper-ink: #8F4E1E; /* copper as text on light surfaces (AA contrast) */
+  --copper-subtle: rgba(184, 105, 46, 0.1);
+  --color-accent: var(--copper);
+  --color-accent-ink: var(--copper-ink);
+  --color-accent-contrast: #ffffff;
+
+  /* Status */
+  --green: #16a34a;
+  --blue: #2563eb;
+  --yellow: #ca8a04;
+  --red: #dc2626;
+  /* Darker text shades of the status colors for AA contrast on their tinted backgrounds */
+  --green-ink: #166534;
+  --blue-ink: #1d4ed8;
+  --yellow-ink: #854d0e;
+  --red-ink: #b91c1c;
+  --green-subtle: #f0fdf4;
+  --blue-subtle: #eff6ff;
+  --yellow-subtle: #fefce8;
+  --red-subtle: #fef2f2;
+
+  /* Shape: radius follows hierarchy (panels > controls; badges are pills) */
+  --radius-panel: 10px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+
+  /* Shadows only on floating layers (drawer, dropdowns, modals) */
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-drawer: 0 0 32px rgba(15, 23, 42, 0.25);
+  --ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--copper);
+
+  /* Motion */
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 64px;
+  --topbar-height: 56px;
+  --filterbar-height: 56px;
+  --content-max-width: 1440px;
+  /* Drawer breakpoint is 1024px (media queries cannot read custom properties) */
+
+  /* Stacking layers. Modals in the codebase use 1000-2000, so every shell layer stays below
+     1000 and floating menus/modals always paint above the sidebar, drawer and topbar. */
+  --z-sticky: 20;     /* filter bar, sticky table headers sit below the topbar */
+  --z-topbar: 30;
+  --z-overlay: 40;    /* drawer backdrop */
+  --z-drawer: 50;     /* drawer sits above the topbar and backdrop */
+  --z-dropdown: 1000; /* menus (relative to their own stacking context) */
+  --z-modal: 2000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

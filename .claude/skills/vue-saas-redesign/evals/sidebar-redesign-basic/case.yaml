@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sidebar-redesign-basic
+expected_outcome: |
+  The Vue client's top navigation bar is replaced by a left sidebar listing every routed page,
+  spacing is driven by a shared token scale, the app still builds, behaviour (routes, modals,
+  filters, i18n) is unchanged, and no new dependencies are added.
